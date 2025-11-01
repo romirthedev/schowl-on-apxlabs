@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ScholarOwl AI Essay Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="logo">
+                    <div class="logo-text">Schowl Online</div>
+                    <div class="logo-subtitle">by Apx Labs</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-container">
+            <!-- Editor Info Panel -->
+            <div class="editor-info-panel">
+                <div class="editor-feedback">
+                    <div class="feedback-header">FROM THE EDITOR (AI ASSISTANT):</div>
+                    <div class="feedback-content" id="editorFeedback">
+                        <p>Submit your essay below to receive comprehensive AI feedback and suggestions for improvement. The AI will analyze your writing for grammar, style, clarity, and overall effectiveness.</p>
+                    </div>
+                </div>
+                
+                <div class="instruction-banner">
+                    <p>Please click the green highlights in your essay on the Edited view to read your Editor's inline feedback.</p>
+                </div>
+                
+                <div class="prompt-section">
+                    <div class="section-title">PROMPT:</div>
+                    <div class="prompt-content">
+                        <textarea id="essayPrompt" placeholder="Describe the essay prompt or assignment (optional)"></textarea>
+                    </div>
+                </div>
+                
+                <div class="student-section">
+                    <div class="section-title">FROM THE STUDENT:</div>
+                    <div class="student-content">
+                        <textarea id="studentNotes" placeholder="Add any notes about your essay goals or specific areas you'd like feedback on (optional)"></textarea>
+                    </div>
+                </div>
+                
+                <div class="word-count">
+                    <span id="wordCount">WORD COUNT: 0</span>
+                </div>
+            </div>
+
+            <!-- Essay Editor -->
+            <div class="essay-editor">
+                <div class="editor-header">
+                    <div class="view-selector">
+                        <span class="view-label">View:</span>
+                        <select id="viewSelector" class="view-dropdown">
+                            <option value="draft">Draft</option>
+                            <option value="edit">Edit</option>
+                            <option value="final">Final</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="essay-title">ESSAY</div>
+                
+                <div class="essay-content" id="essayContent">
+                    <textarea id="essayText" placeholder="Paste your essay here..."></textarea>
+                </div>
+                
+                <div class="editor-actions">
+                    <button id="startReview" class="review-btn">Start AI Review</button>
+                    <button id="newReview" class="secondary-btn" style="display: none;">New Review</button>
+                    <button id="copyFinal" class="secondary-btn" style="display: none;">Copy Final Essay</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Powered by ScholarOwl AI • Built with Gemini AI Technology</p>
+        </footer>
+    </div>
+
+    <!-- Comment Modal -->
+    <div class="comment-modal hidden" id="comment-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 id="modal-comment-type">AI Suggestion</h4>
+                <button class="close-modal" id="close-modal">
+                    <span class="material-icons-outlined">close</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="highlighted-text" id="modal-highlighted-text"></div>
+                <div class="comment-feedback" id="modal-comment-feedback"></div>
+                <div class="comment-replacement" id="modal-comment-replacement"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
